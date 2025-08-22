@@ -93,9 +93,6 @@ class App extends Component {
   }
 
   checkout() {
-    // Generate an error
-    this.myCodeIsMorePerfect();
-
     const order = {
       email: this.email,
       cart: this.state.cart,
@@ -107,18 +104,30 @@ class App extends Component {
     //   scope.setTag("transaction_id", transactionId);
     // });
 
-    // Set transctionID as header
-    const fetchData = {
-      method: "POST",
-      body: JSON.stringify(order),
-      headers: new Headers({ "X-Transaction-ID": transactionId }),
-    };
+    // For demo purposes, simulate a successful checkout
+    // In a real app, this would make an API call to a backend
+    console.log("Processing checkout for order:", order);
+    console.log("Transaction ID:", transactionId);
+    
+    // Simulate successful checkout
+    this.setState({ success: true, cart: [] });
+
+    // Reset any previous errors
+    this.setState({ hasError: false });
 
     /*
+      In a real application, you would uncomment and configure this:
+      
       POST request to /checkout endpoint.
         - Custom header with transactionId for transaction tracing
         - throw error if response !== 200
     */
+    // const fetchData = {
+    //   method: "POST",
+    //   body: JSON.stringify(order),
+    //   headers: new Headers({ "X-Transaction-ID": transactionId }),
+    // };
+    // 
     // fetch("http://localhost:8000/checkout", fetchData).then(
     //   (error, response) => {
     //     if (error) {
